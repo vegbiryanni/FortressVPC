@@ -1,0 +1,11 @@
+variable "name" { type = string }
+variable "vpc_id" { type = string }
+variable "public_subnet_ids" { type = list(string) }
+variable "app_subnet_ids" { type = list(string) }
+variable "alb_sg_id" { type = string }
+variable "app_sg_id" { type = string }
+variable "instance_profile_name" { type = string }
+variable "app_instance_type" { type = string }
+variable "app_port" { type = number }
+variable "certificate_arn" { type = string }
+variable "tags" { type = map(string) }
