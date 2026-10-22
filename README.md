@@ -7,6 +7,11 @@ A security-first, three-tier AWS network architecture expressed in Terraform. Th
 1. Read [Architecture Blueprint v1](docs/architecture-blueprint-v1.md) for the initial project charter.
 2. Read [Network and Security Blueprint v1.1](docs/architecture-blueprint-v1.1.md) for the detailed topology, CIDRs, route matrix, SG matrix, endpoint decisions, IAM permissions, threat-to-control matrix, and NAT trade-off. The v1.1 amendment supersedes earlier implementation details where they differ.
 3. See [Validation report](docs/validation-report.md) for checks run, remaining findings, runtime-only checks, and offline assumptions.
+4. Open the [AWS service architecture diagram](docs/architecture-diagram.svg) for the subnet layout and traffic paths. It uses the [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) and marks optional NAT as disabled by default.
+
+![FortressVPC AWS three-tier architecture diagram](docs/architecture-diagram.svg)
+
+Solid arrows show client and application traffic. Dashed arrows show private service, management, and logging paths. The amber dotted route shows optional NAT egress, which is disabled by default.
 
 ```text
  Internet clients ──HTTPS/443──> Public ALB (2 public subnets; IGW route)
@@ -73,4 +78,3 @@ Only if the project scope and budget are independently changed: confirm account,
 ## License
 
 MIT; see [LICENSE](LICENSE).
-
