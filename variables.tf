@@ -32,7 +32,7 @@ variable "vpc_cidr" {
   type    = string
   default = "10.40.0.0/16"
   validation {
-    condition     = try(!strcontains(var.vpc_cidr, ":") && cidrhost(var.vpc_cidr, 0) == split("/", var.vpc_cidr)[0] && ((cidrcontains("10.0.0.0/8", cidrhost(var.vpc_cidr, 0)) && cidrcontains("10.0.0.0/8", cidrhost(var.vpc_cidr, -1))) || (cidrcontains("172.16.0.0/12", cidrhost(var.vpc_cidr, 0)) && cidrcontains("172.16.0.0/12", cidrhost(var.vpc_cidr, -1))) || (cidrcontains("192.168.0.0/16", cidrhost(var.vpc_cidr, 0)) && cidrcontains("192.168.0.0/16", cidrhost(var.vpc_cidr, -1)))), false)
+    condition     = try(!strcontains(var.vpc_cidr, ":") && cidrhost(var.vpc_cidr, 0) == split("/", var.vpc_cidr)[0] && ((startswith(cidrhost(var.vpc_cidr, 0), "10.") && startswith(cidrhost(var.vpc_cidr, -1), "10.")) || (can(regex("^172\\.(1[6-9]|2[0-9]|3[01])\\.", cidrhost(var.vpc_cidr, 0))) && can(regex("^172\\.(1[6-9]|2[0-9]|3[01])\\.", cidrhost(var.vpc_cidr, -1)))) || (startswith(cidrhost(var.vpc_cidr, 0), "192.168.") && startswith(cidrhost(var.vpc_cidr, -1), "192.168."))), false)
     error_message = "vpc_cidr must be a canonical IPv4 network wholly within RFC1918 private address space."
   }
 }
@@ -107,8 +107,28 @@ variable "app_port" {
   }
 }
 variable "certificate_arn" {
-  type    = string
-  default = ""
+  type        = string
+  description = "Existing ACM certificate ARN for the HTTPS listener. Leave empty to generate and import a self-signed lab certificate (private key is stored in Terraform state)."
+  default     = ""
+  validation {
+    condition     = var.certificate_arn == "" || can(regex("^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:certificate/.+$", var.certificate_arn))
+    error_message = "certificate_arn must be empty or an ACM certificate ARN in an AWS partition."
+  }
+}
+variable "enable_deletion_protection" {
+  type        = bool
+  description = "Enable deletion protection on the ALB and RDS instance. Kept false for a disposable lab; set true for production."
+  default     = false
+}
+variable "skip_final_snapshot" {
+  type        = bool
+  description = "Skip the final RDS snapshot on destroy. Defaults to true for a disposable lab; set false when you want a final snapshot."
+  default     = true
+}
+variable "alb_logs_force_destroy" {
+  type        = bool
+  description = "Allow terraform destroy to delete the ALB access-log bucket and its objects. Defaults to true for a disposable lab; set false to preserve logs."
+  default     = true
 }
 variable "tags" {
   type    = map(string)

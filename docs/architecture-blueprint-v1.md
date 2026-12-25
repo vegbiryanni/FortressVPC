@@ -6,6 +6,8 @@
 
 **Supersession note:** The subsequent [Blueprint v1.1](architecture-blueprint-v1.1.md) records requirements added by the master project instructions and supersedes any conflicting implementation detail below. Read both in order.
 
+**Implementation note (2026-12-25):** The blueprints are kept as the original design record. Where they say "no application", "HTTPS target group", "no HTTP listener", or "no ACM certificate", the current implementation differs: a tiny Python demo service is started by EC2 user data, the ALB target group and health check use HTTP on `app_port` (8080), HTTP/80 on the ALB only returns a 301 redirect to HTTPS, and an empty `certificate_arn` falls back to a self-signed certificate imported into ACM. The root [README](../README.md) describes the current configuration and is authoritative.
+
 ## 1. Goals and non-goals
 
 ### Goals

@@ -12,4 +12,12 @@ variable "password" {
 }
 variable "instance_class" { type = string }
 variable "allocated_storage" { type = number }
+variable "enable_deletion_protection" {
+  type        = bool
+  description = "Enable deletion protection on the RDS instance."
+}
+variable "skip_final_snapshot" {
+  type        = bool
+  description = "Skip the final RDS snapshot on destroy."
+}
 variable "tags" { type = map(string) }

@@ -1,42 +1,64 @@
 name: IaC static checks
+
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   terraform:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.16.5
+
       - name: Format check
         run: terraform fmt -check -recursive
+
       - name: Initialize without backend
-        run: |
-          if [ -f .terraform.lock.hcl ]; then
-            terraform init -backend=false -input=false -lockfile=readonly
-          else
-            terraform init -backend=false -input=false
-          fi
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
       - name: Validate configuration
         run: terraform validate -no-color
+
+      - name: Terraform tests (mocked providers, no AWS credentials)
+        run: terraform test -no-color
+
       - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.66.0
+
       - name: TFLint
         run: |
           tflint --init
           tflint --recursive
+
   security-scan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: bridgecrewio/checkov-action@v12
+
+      - name: Checkov scan
+        uses: bridgecrewio/checkov-action@v12
         with:
           directory: .
           framework: terraform
           config_file: .checkov.yaml
           quiet: true
+
+      - name: Install Trivy v0.77.0
+        run: |
+          curl -fsSL -o trivy.tar.gz https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz
+          tar -xzf trivy.tar.gz trivy
+          sudo install -m 0755 trivy /usr/local/bin/trivy
+          trivy --version
+
+      - name: Trivy configuration scan
+        run: trivy config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore.yaml --skip-dirs .terraform .

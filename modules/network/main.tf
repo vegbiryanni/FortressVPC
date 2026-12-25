@@ -1,4 +1,5 @@
 resource "aws_vpc" "this" {
+  #checkov:skip=CKV2_AWS_11:VPC Flow Logs are created for this VPC in module.observability (cross-module graph)
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
   enable_dns_hostnames = true
@@ -9,11 +10,11 @@ resource "aws_vpc" "this" {
       error_message = "Two AZs and two subnet CIDRs per tier are required."
     }
     precondition {
-      condition     = try(length(distinct(local.all_subnet_cidrs)) == 6 && alltrue([for cidr in local.all_subnet_cidrs : !strcontains(cidr, ":") && cidrhost(cidr, 0) == split("/", cidr)[0] && cidrcontains(var.vpc_cidr, cidrhost(cidr, 0)) && cidrcontains(var.vpc_cidr, cidrhost(cidr, -1))]), false)
+      condition     = try(local.vpc_range.first >= 0 && local.vpc_range.last >= local.vpc_range.first && length(distinct(local.all_subnet_cidrs)) == 6 && alltrue([for cidr in local.all_subnet_cidrs : !strcontains(cidr, ":") && cidrhost(cidr, 0) == split("/", cidr)[0]]) && alltrue([for r in local.subnet_ranges : r.first >= 0 && r.last >= r.first && r.prefix >= local.vpc_range.prefix && r.prefix <= 32 && r.first >= local.vpc_range.first && r.last <= local.vpc_range.last]), false)
       error_message = "All six subnet CIDRs must be canonical IPv4 ranges inside the VPC and unique."
     }
     precondition {
-      condition     = try(alltrue(flatten([for i, cidr in local.all_subnet_cidrs : [for j, other in local.all_subnet_cidrs : i == j || (!cidrcontains(cidr, cidrhost(other, 0)) && !cidrcontains(other, cidrhost(cidr, 0)))]])), false)
+      condition     = try(alltrue(flatten([for i, a in local.subnet_ranges : [for j, b in local.subnet_ranges : i == j || a.last < b.first || b.last < a.first]])), false)
       error_message = "Subnet CIDRs must not overlap."
     }
   }
@@ -27,6 +28,18 @@ resource "aws_default_security_group" "locked" {
 }
 locals {
   all_subnet_cidrs = concat(var.public_cidrs, var.app_cidrs, var.db_cidrs)
+  # Inclusive IPv4 integer ranges for containment and overlap preconditions. Terraform has no
+  # cidrcontains function, so ranges are derived from cidrhost and the dotted-quad octets.
+  vpc_range = {
+    first  = try(sum([for i, octet in split(".", cidrhost(var.vpc_cidr, 0)) : tonumber(octet) * pow(256, 3 - i)]), -1)
+    last   = try(sum([for i, octet in split(".", cidrhost(var.vpc_cidr, -1)) : tonumber(octet) * pow(256, 3 - i)]), -1)
+    prefix = try(tonumber(split("/", var.vpc_cidr)[1]), -1)
+  }
+  subnet_ranges = [for cidr in local.all_subnet_cidrs : {
+    first  = try(sum([for i, octet in split(".", cidrhost(cidr, 0)) : tonumber(octet) * pow(256, 3 - i)]), -1)
+    last   = try(sum([for i, octet in split(".", cidrhost(cidr, -1)) : tonumber(octet) * pow(256, 3 - i)]), -1)
+    prefix = try(tonumber(split("/", cidr)[1]), -1)
+  }]
 }
 resource "aws_internet_gateway" "this" {
   vpc_id = aws_vpc.this.id

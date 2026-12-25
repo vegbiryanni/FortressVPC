@@ -1,4 +1,5 @@
 resource "aws_security_group" "alb" {
+  #checkov:skip=CKV2_AWS_5:attached to the ALB in module.compute (cross-module reference invisible to graph check)
   name        = "${var.name}-alb-sg"
   description = "HTTPS ingress; target traffic only to app tier"
   vpc_id      = var.vpc_id
@@ -13,7 +14,17 @@ resource "aws_vpc_security_group_ingress_rule" "alb_https" {
   to_port           = 443
   cidr_ipv4         = "0.0.0.0/0"
 }
+resource "aws_vpc_security_group_ingress_rule" "alb_http_redirect" {
+  #checkov:skip=CKV_AWS_260:Port 80 is open only on the ALB SG; the ALB listener returns an HTTP_301 redirect to HTTPS and never serves content over HTTP
+  security_group_id = aws_security_group.alb.id
+  description       = "Public HTTP listener that only redirects to HTTPS"
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+  cidr_ipv4         = "0.0.0.0/0"
+}
 resource "aws_security_group" "app" {
+  #checkov:skip=CKV2_AWS_5:attached to the launch template in module.compute (cross-module reference invisible to graph check)
   name        = "${var.name}-app-sg"
   description = "App ingress from ALB only"
   vpc_id      = var.vpc_id
@@ -29,6 +40,7 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   referenced_security_group_id = aws_security_group.alb.id
 }
 resource "aws_security_group" "db" {
+  #checkov:skip=CKV2_AWS_5:attached to the RDS instance in module.database (cross-module reference invisible to graph check)
   name        = "${var.name}-db-sg"
   description = "PostgreSQL ingress from app SG only"
   vpc_id      = var.vpc_id

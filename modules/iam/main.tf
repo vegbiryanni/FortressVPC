@@ -19,7 +19,7 @@ data "aws_iam_policy_document" "instance" {
   statement {
     sid       = "InstanceHeartbeat"
     actions   = ["ssm:UpdateInstanceInformation"]
-    resources = ["arn:${data.aws_partition.current.partition}:ec2:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:instance/*"]
+    resources = ["arn:${data.aws_partition.current.partition}:ec2:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:instance/*"]
   }
   statement {
     sid       = "SessionManagerChannels"

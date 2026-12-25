@@ -5,16 +5,16 @@ data "aws_partition" "current" {}
 locals {
   interface_services = toset(["ssm", "ssmmessages", "ec2messages"])
   ssm_s3_objects = [
-    "arn:${data.aws_partition.current.partition}:s3:::amazon-ssm-${data.aws_region.current.name}/*",
-    "arn:${data.aws_partition.current.partition}:s3:::aws-ssm-${data.aws_region.current.name}/*",
-    "arn:${data.aws_partition.current.partition}:s3:::aws-patch-manager-${data.aws_region.current.name}-*/*",
-    "arn:${data.aws_partition.current.partition}:s3:::patch-baseline-snapshot-${data.aws_region.current.name}*/*"
+    "arn:${data.aws_partition.current.partition}:s3:::amazon-ssm-${data.aws_region.current.region}/*",
+    "arn:${data.aws_partition.current.partition}:s3:::aws-ssm-${data.aws_region.current.region}/*",
+    "arn:${data.aws_partition.current.partition}:s3:::aws-patch-manager-${data.aws_region.current.region}-*/*",
+    "arn:${data.aws_partition.current.partition}:s3:::patch-baseline-snapshot-${data.aws_region.current.region}*/*"
   ]
 }
 
 resource "aws_vpc_endpoint" "s3" {
   vpc_id            = var.vpc_id
-  service_name      = "com.amazonaws.${data.aws_region.current.name}.s3"
+  service_name      = "com.amazonaws.${data.aws_region.current.region}.s3"
   vpc_endpoint_type = "Gateway"
   route_table_ids   = var.app_route_table_ids
   policy            = data.aws_iam_policy_document.s3_endpoint.json
@@ -60,7 +60,7 @@ resource "aws_vpc_security_group_ingress_rule" "https_from_app" {
 resource "aws_vpc_endpoint" "interface" {
   for_each            = local.interface_services
   vpc_id              = var.vpc_id
-  service_name        = "com.amazonaws.${data.aws_region.current.name}.${each.key}"
+  service_name        = "com.amazonaws.${data.aws_region.current.region}.${each.key}"
   vpc_endpoint_type   = "Interface"
   subnet_ids          = var.app_subnet_ids
   private_dns_enabled = true
@@ -75,7 +75,7 @@ data "aws_iam_policy_document" "interface_endpoint" {
     sid       = "AllowRegionalManagedNodeCalls"
     effect    = "Allow"
     actions   = each.key == "ssm" ? ["ssm:UpdateInstanceInformation"] : each.key == "ssmmessages" ? ["ssmmessages:CreateControlChannel", "ssmmessages:CreateDataChannel", "ssmmessages:OpenControlChannel", "ssmmessages:OpenDataChannel"] : ["ec2messages:AcknowledgeMessage", "ec2messages:DeleteMessage", "ec2messages:FailMessage", "ec2messages:GetEndpoint", "ec2messages:GetMessages", "ec2messages:SendReply"]
-    resources = each.key == "ssm" ? ["arn:${data.aws_partition.current.partition}:ec2:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:instance/*"] : ["*"]
+    resources = each.key == "ssm" ? ["arn:${data.aws_partition.current.partition}:ec2:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:instance/*"] : ["*"]
     principals {
       type        = "*"
       identifiers = ["*"]

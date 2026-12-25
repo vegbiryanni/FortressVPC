@@ -2,6 +2,8 @@
 
 **Design amendment, approved before the corresponding Terraform changes.** See [Blueprint v1](architecture-blueprint-v1.md) for project goals and the full threat model. No resources are deployed.
 
+**Implementation note (2026-12-25):** This blueprint is kept as the original design record. The current implementation adds a tiny Python demo service started by EC2 user data, uses an HTTP target group and `/health` health check on `app_port` (8080), redirects ALB HTTP/80 to HTTPS/443, falls back to a self-signed ACM-imported certificate when `certificate_arn` is empty, and defaults deletion protection/final snapshot/log-bucket force-destroy to destroy-friendly lab values. The root [README](../README.md) describes the current configuration and is authoritative where this document differs.
+
 ## Design decision: cost and controlled egress
 
 App subnets have no internet route in the default configuration. SSM administration uses private endpoints; S3 access is restricted to SSM managed buckets and the optional artifact bucket. NAT is an opt-in design option (`enable_nat_gateway = false` by default). When enabled, v1 uses one NAT Gateway per AZ and each app subnet routes through its same-AZ NAT. This avoids cross-AZ NAT dependency and transfer charges, at the cost of two NAT Gateways. A single shared NAT would reduce hourly NAT cost but create an AZ dependency and possible cross-AZ transfer. Neither design guarantees $0 if deployed; disabling NAT is the default and is required for the project’s no-spend posture. Database subnets never receive a NAT or IGW route.

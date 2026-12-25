@@ -1,7 +1,11 @@
 data "aws_caller_identity" "current" {}
 data "aws_region" "current" {}
 data "aws_partition" "current" {}
+# KMS key policies are evaluated against the key itself: "*" is the key resource and
+# PutKeyPolicy/account-root administration are required for a recoverable CMK.
 data "aws_iam_policy_document" "logs_key" {
+  #checkov:skip=CKV_AWS_109:KMS key policy requires account-root administration; resources "*" scopes to this key
+  #checkov:skip=CKV_AWS_356:KMS key policies use "*" to mean the key itself; there is no narrower ARN
   statement {
     sid       = "EnableAccountAdministration"
     actions   = ["kms:Describe*", "kms:Get*", "kms:List*", "kms:PutKeyPolicy"]
@@ -17,7 +21,7 @@ data "aws_iam_policy_document" "logs_key" {
     resources = ["*"]
     principals {
       type        = "Service"
-      identifiers = ["logs.${data.aws_region.current.name}.amazonaws.com"]
+      identifiers = ["logs.${data.aws_region.current.region}.amazonaws.com"]
     }
     condition {
       test     = "StringEquals"
@@ -27,7 +31,7 @@ data "aws_iam_policy_document" "logs_key" {
     condition {
       test     = "ArnLike"
       variable = "kms:EncryptionContext:aws:logs:arn"
-      values   = ["arn:${data.aws_partition.current.partition}:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:/${var.name}/vpc/flow"]
+      values   = ["arn:${data.aws_partition.current.partition}:logs:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:log-group:/${var.name}/vpc/flow"]
     }
   }
 }
@@ -38,7 +42,10 @@ resource "aws_kms_key" "logs" {
   policy                  = data.aws_iam_policy_document.logs_key.json
   tags                    = var.tags
 }
+# 90-day retention is the documented budget trade-off (README.md); the minimum is not a
+# functional requirement for this reference design.
 resource "aws_cloudwatch_log_group" "flow" {
+  #checkov:skip=CKV_AWS_338:90-day retention is an explicit cost decision documented in README.md
   name              = "/${var.name}/vpc/flow"
   retention_in_days = 90
   kms_key_id        = aws_kms_key.logs.arn
@@ -59,7 +66,7 @@ data "aws_iam_policy_document" "flow_assume" {
     condition {
       test     = "ArnLike"
       variable = "aws:SourceArn"
-      values   = ["arn:${data.aws_partition.current.partition}:ec2:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:vpc-flow-log/*"]
+      values   = ["arn:${data.aws_partition.current.partition}:ec2:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:vpc-flow-log/*"]
     }
   }
 }

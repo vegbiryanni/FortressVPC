@@ -1,0 +1,16 @@
+# Accepted design decisions for this lab repository. Each exception mirrors an inline
+# Checkov skip in modules/compute/main.tf and is explained in README.md.
+misconfigurations:
+  - id: AVD-AWS-0053
+    paths:
+      - "modules/compute/main.tf"
+    statement: >-
+      The ALB is intentionally internet-facing. Only HTTPS/443 serves content; HTTP/80 is a
+      301 redirect to HTTPS, and targets sit in private subnets.
+  - id: AVD-AWS-0132
+    paths:
+      - "modules/compute/main.tf"
+    statement: >-
+      The ALB access-log bucket deliberately uses SSE-S3. A customer-managed KMS key adds a
+      monthly CMK charge outside the zero-budget scope; public access is blocked and logs
+      expire after 90 days.
