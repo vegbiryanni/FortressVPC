@@ -76,7 +76,7 @@ variable "db_username" {
 variable "db_password" {
   type        = string
   sensitive   = true
-  description = "Placeholder only; never commit a real credential."
+  description = "RDS master password. Supply through TF_VAR_db_password and keep it out of version control."
 }
 variable "db_instance_class" {
   type    = string

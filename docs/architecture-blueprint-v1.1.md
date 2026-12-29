@@ -1,14 +1,14 @@
 # FortressVPC Network and Security Blueprint v1.1
 
-**Design amendment, approved before the corresponding Terraform changes.** See [Blueprint v1](architecture-blueprint-v1.md) for project goals and the full threat model. No resources are deployed.
+See [Blueprint v1](architecture-blueprint-v1.md) for the original project goals and threat model.
 
-**Implementation note (2026-12-25):** This blueprint is kept as the original design record. The current implementation adds a tiny Python demo service started by EC2 user data, uses an HTTP target group and `/health` health check on `app_port` (8080), redirects ALB HTTP/80 to HTTPS/443, falls back to a self-signed ACM-imported certificate when `certificate_arn` is empty, and defaults deletion protection/final snapshot/log-bucket force-destroy to destroy-friendly lab values. The root [README](../README.md) describes the current configuration and is authoritative where this document differs.
+The [root configuration](../main.tf) connects eight modules. The [README](../README.md) covers certificate selection, service checks and cleanup settings.
 
 ## Design decision: cost and controlled egress
 
-App subnets have no internet route in the default configuration. SSM administration uses private endpoints; S3 access is restricted to SSM managed buckets and the optional artifact bucket. NAT is an opt-in design option (`enable_nat_gateway = false` by default). When enabled, v1 uses one NAT Gateway per AZ and each app subnet routes through its same-AZ NAT. This avoids cross-AZ NAT dependency and transfer charges, at the cost of two NAT Gateways. A single shared NAT would reduce hourly NAT cost but create an AZ dependency and possible cross-AZ transfer. Neither design guarantees $0 if deployed; disabling NAT is the default and is required for the project’s no-spend posture. Database subnets never receive a NAT or IGW route.
+App subnets have no internet route in the default configuration. SSM administration uses private endpoints; S3 access is restricted to SSM managed buckets. NAT is an opt-in design option (`enable_nat_gateway = false` by default). When enabled, v1 uses one NAT Gateway per AZ and each app subnet routes through its same-AZ NAT. This avoids cross-AZ NAT dependency and transfer charges, at the cost of two NAT Gateways. A single shared NAT would reduce hourly NAT cost but create an AZ dependency and possible cross-AZ transfer. Database subnets never receive a NAT or IGW route.
 
-Applications would need NAT only for arbitrary public repositories or external APIs. This repository has no application and does not need those. SSM control traffic uses interface endpoints. SSM agent updates and managed patch baselines require S3 paths; the gateway endpoint policy and instance role enumerate AWS-managed SSM buckets for the selected region. OS package repositories and arbitrary internet remain unavailable. Patch execution and package source behavior require deployment validation and are not claimed as tested.
+The Python service uses the standard library. Systems Manager traffic uses interface endpoints, and the S3 gateway endpoint allows access to regional Systems Manager content. Review package sources and outbound access before enabling patch jobs.
 
 ## VPC and addressing
 
@@ -62,12 +62,12 @@ Optional (disabled): app subnet default route → same-AZ NAT → public RT → 
 
 | Initiator | Destination | Protocol/port | Network control | Purpose |
 |---|---|---|---|---|
-| Internet | ALB | TCP/443 | ALB SG allows public HTTPS; ACM certificate required | User-facing TLS. No HTTP listener in v1. |
-| ALB | EC2 targets | HTTPS/TCP app_port (8080 default) | ALB SG egress to App SG; App SG ingress references ALB SG | Encrypted backend request and health check. No target TLS service/certificate or application is included, so targets remain unhealthy. |
+| Internet | ALB | TCP/443 and TCP/80 | The ALB terminates TLS using an ACM certificate. | Port 80 issues a 301 redirect to HTTPS. |
+| ALB | EC2 targets | HTTP/TCP app_port (8080 default) | ALB SG egress to App SG, App SG ingress from ALB SG | Application traffic and `GET /health` checks. |
 | EC2 | RDS | TCP/5432 | App SG egress to DB SG; DB SG ingress references App SG | PostgreSQL only. |
 | EC2 | SSM APIs | TCP/443 | App SG to endpoint SG; endpoint SG ingress from app subnet CIDRs | Session Manager/Run Command control channels. No inbound admin/SSH. |
 | EC2 | S3 | TCP/443 | S3 managed prefix list route; endpoint policy; IAM object permissions | Agent updates and approved SSM-managed content. |
-| EC2 | arbitrary internet | TCP/443, etc. | Denied by default; NAT option adds general egress | No app currently requires this. Enable NAT only after review. |
+| EC2 | arbitrary internet | TCP/443, etc. | Denied by default; NAT option adds general egress | Review outbound destinations and costs before enabling NAT. |
 | Database | internet | Any | Denied by isolated route table and SG | No outbound internet requirement. |
 
 Security groups are stateful: permitted inbound connections allow response traffic without a reverse rule. New outbound connections need an explicit egress rule. Network ACLs remain AWS defaults in v1; the default NACL allows all traffic and is not a blocking security control. Custom NACLs are stateless subnet-level filters and would require explicit ephemeral-port return rules. They add operational complexity without replacing SGs. NACL hardening is a documented future decision, not a claim of a second active boundary.
@@ -76,9 +76,9 @@ Security groups are stateful: permitted inbound connections allow response traff
 
 | SG | Direction | Peer | Port/protocol | Justification |
 |---|---|---|---|---|
-| ALB | In | `0.0.0.0/0` | TCP/443 | Intentional public HTTPS entry point; only broad ingress rule. |
-| ALB | Out | App SG | HTTPS/TCP 8080 | Only encrypted target traffic. |
-| App | In | ALB SG | HTTPS/TCP 8080 | Rejects direct/public and lateral ingress. |
+| ALB | In | `0.0.0.0/0` | TCP/443 and TCP/80 | HTTPS entry point and HTTP redirect. |
+| ALB | Out | App SG | HTTP/TCP 8080 | Application traffic and health checks. |
+| App | In | ALB SG | HTTP/TCP 8080 | Rejects direct/public and lateral ingress. |
 | App | Out | DB SG | TCP/5432 | Required database client path. |
 | App | Out | Endpoint SG | TCP/443 | Required private AWS API TLS path. |
 | App | Out | Regional S3 prefix list | TCP/443 | Required for SSM-managed S3 content through the gateway endpoint. |
@@ -88,7 +88,7 @@ Security groups are stateful: permitted inbound connections allow response traff
 | Endpoint | In | App subnet CIDRs | TCP/443 | Endpoint ENIs accept only app-tier source ranges. App egress additionally names endpoint SG. CIDR ingress is used to avoid a module dependency cycle. |
 | Endpoint | Out | None | None | Interface endpoints do not initiate connections. |
 
-No SG has broad egress. The only broad CIDR rule is public HTTPS to the internet-facing ALB, required for public service. The ALB target group uses HTTPS. ALB does not validate target certificates; AWS documents packet-level authentication for ALB-to-target traffic inside the VPC. A future application would still need a target TLS listener. See AWS [ALB target group guidance](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html) and [ALB access log configuration](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html). This source configuration is not runtime validated.
+Only the ALB accepts public traffic. Its security group allows HTTP redirects and HTTPS requests. The [compute module](../modules/compute/main.tf) forwards requests to the private application port and checks `/health`. See the AWS guides to [target groups](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html) and [access logs](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html).
 
 ## VPC endpoint decision register
 
@@ -98,8 +98,8 @@ No SG has broad egress. The only broad CIDR rule is public HTTPS to the internet
 | SSM | Interface / `ssm` | One endpoint ENI per app subnet; private DNS | Restrict account and SSM agent actions; instance role grants managed-node actions | Included for private administration; hourly/AZ and data charges. |
 | SSM Messages | Interface / `ssmmessages` | App subnets; private DNS | Restrict secure control/data channel actions and account | Required for current Session Manager channels; hourly/AZ and data charges. |
 | EC2 Messages | Interface / `ec2messages` | App subnets; private DNS | Legacy message actions; account condition | Included for compatibility in older Regions; not supported in Regions launched 2024 onward. Consider removing there. Hourly/AZ and data charges. |
-| CloudWatch Logs | Interface / `logs` | Not created; no app/agent log publishing is configured | Would need log-write IAM and group-scoped endpoint policy | Evaluated, omitted because current workload does not publish through this endpoint. Add for SSM/Run Command/session logs or an agent. Hourly/AZ cost. |
-| KMS | Interface / `kms` | Not created; instances do not call KMS API | Would need key-scoped KMS IAM and endpoint policy | Evaluated, omitted; EBS/RDS/CloudWatch encryption is service-side. Add only for in-instance KMS calls or SSM session encryption. Hourly/AZ cost. |
+| CloudWatch Logs | Interface / `logs` | Optional for agent log publishing | Would need log-write IAM and group-scoped endpoint policy | Evaluated, omitted because current workload does not publish through this endpoint. Add for SSM/Run Command/session logs or an agent. Hourly/AZ cost. |
+| KMS | Interface / `kms` | Optional for instance KMS calls | Would need key-scoped KMS IAM and endpoint policy | Evaluated, omitted; EBS/RDS/CloudWatch encryption is service-side. Add only for in-instance KMS calls or SSM session encryption. Hourly/AZ cost. |
 
 Private DNS is enabled for supported interface endpoints so standard regional service names resolve to private ENI addresses. Endpoint policies are additional filters, not substitutes for IAM. EC2 IAM permissions and endpoint policies must both permit an operation. SSM service endpoint behavior varies by Region and agent version; do not assume `ec2messages` availability everywhere.
 
@@ -110,9 +110,9 @@ The endpoint and role action/resource selections also follow the current [System
 ## Implementation and operational boundaries
 
 - ALB logs use a dedicated private S3 bucket with SSE-S3, bucket-owner-enforced ownership, lifecycle expiration, and a constrained ELB log-delivery bucket policy. The log bucket is an additional billable storage resource.
-- RDS uses PostgreSQL in Multi-AZ deployment mode (synchronous standby for availability), not the newer Multi-AZ DB cluster configuration. This simpler engine mode meets the two-AZ goal; costs if deployed are materially higher than a single-AZ instance.
-- RDS is private, encrypted with a customer-managed key, and uses a parameter group setting `rds.force_ssl=1`; clients must still validate the RDS certificate. It has seven-day backups, storage autoscaling cap, deletion protection, Performance Insights, and PostgreSQL log exports. Master credentials remain a sensitive Terraform input/state value in this educational design; a future deployment must replace it with managed Secrets Manager credentials and secure remote state.
-- EC2 is private, IMDSv2-only, EBS-encrypted with the AWS-managed EBS key by default, assigned a dedicated role, and has no SSH. SSM Agent is expected in the selected Amazon Linux image. Patch Manager/Inventory are evaluated but no association/schedule is created; completing those features requires additional SSM actions and a reviewed package-source egress policy. The local no-egress defaults and changing regional S3 patch buckets require explicit deployment review.
+- RDS uses PostgreSQL in Multi-AZ deployment mode (synchronous standby for availability), not the newer Multi-AZ DB cluster configuration. This simpler engine mode meets the two-AZ goal; costs are higher than a single-AZ instance.
+- RDS uses private subnets, a customer-managed KMS key and `rds.force_ssl=1`. Clients should validate the server certificate. The database has seven-day backups, capped storage autoscaling, configurable deletion protection, Performance Insights and PostgreSQL log exports. Restrict access to encrypted Terraform state because it contains the master password.
+- EC2 is private, IMDSv2-only, EBS-encrypted with the AWS-managed EBS key by default, assigned a dedicated role, and has no SSH. SSM Agent is expected in the selected Amazon Linux image. Patch Manager/Inventory are evaluated but no association/schedule is created; completing those features requires additional SSM actions and a reviewed package-source egress policy. The default egress rules and changing regional S3 patch buckets require explicit deployment review.
 - The ASG uses target tracking on average CPU (60% target). CloudWatch metric alarms cover ALB errors/target 5xx/health, RDS CPU/storage/connections, and ASG in-service capacity. VPC Flow Logs are encrypted with a scoped KMS key and retained 90 days.
 
 ## IAM permissions matrix
@@ -129,32 +129,22 @@ The endpoint and role action/resource selections also follow the current [System
 | CloudWatch Logs KMS key policy | Encrypt/decrypt/data-key operations | Key plus exact log-group encryption-context ARN | Enables only the CloudWatch Logs service to encrypt the Flow Logs group. |
 | Human operators | No Terraform-created IAM users/roles | External identity federation and MFA required | Human identity, SSM session permissions, CloudTrail, and session preferences are account prerequisites, not part of this VPC module. |
 
-The EC2 role intentionally does not grant application logging, database credentials, KMS data-key calls, or broad S3 access because no application, CloudWatch agent, or in-instance encryption client exists. Session Manager access can be restricted further by operator IAM policies and account-level session preferences.
+The instance role covers Systems Manager channels and approved S3 content. It excludes database credentials, application log publishing and KMS data-key operations. Operator IAM policies and account-level session preferences govern Session Manager access.
 
 ## Threat-to-control matrix
 
 | Threat and scenario | Impact | Preventive control | Detective control | Residual risk |
 |---|---|---|---|---|
-| Unauthorised public access: attacker probes EC2/RDS directly | Host or data compromise | No public IP; only ALB public HTTPS; isolated DB routes; tier SGs | VPC Flow Logs, ALB access logs, Security Hub/GuardDuty account controls | Misapplied account policies, ALB/application flaws, and unreviewed changes remain possible. |
+| Unauthorised public access: attacker probes EC2/RDS directly | Host or data compromise | No public IP; public traffic limited to the ALB; isolated DB routes; tier SGs | VPC Flow Logs, ALB access logs, Security Hub/GuardDuty account controls | Misapplied account policies, ALB/application flaws, and unreviewed changes remain possible. |
 | Lateral movement: compromised ALB or app pivots tiers | App/data compromise | ALB→app port only; app→DB port only; endpoint SG and explicit app egress | VPC Flow Logs; CloudTrail for control-plane actions | App compromise can use permitted database and SSM role actions. |
 | Compromised EC2: stolen instance credentials | AWS resource abuse | IMDSv2 required, hop limit 1, scoped role, no keys, no public IP | CloudTrail, GuardDuty, Flow Logs, SSM inventory if separately enabled | IAM/endpoint wildcard-resource API actions remain usable for allowed calls. |
 | Unauthorised DB access: credential misuse or network reachability | Data disclosure or modification | Private RDS, CMK storage, SG source restricted to app SG, backups/deletion protection | RDS PostgreSQL exports, CloudWatch CPU/connections/storage metrics, CloudTrail | App role/user credential handling and DB auditing need deployment-specific controls. |
 | Excessive IAM permissions: privilege escalation or unintended API calls | Account compromise | Custom EC2 role, no access keys, service-specific actions, endpoint policy filters | IAM Access Analyzer, CloudTrail, Security Hub (account-level) | `*` resource scopes are necessary for some SSM channel actions. |
 | Unrestricted outbound traffic: malware exfiltrates through internet | Data loss | No NAT route by default; no broad SG egress; service endpoints filtered | VPC Flow Logs, GuardDuty | Enabling optional NAT adds HTTPS egress; approved AWS APIs/S3 can still be abused. |
 | Misconfigured endpoint: endpoint policy/SG permits unintended AWS calls | Data or control-plane misuse | Separate endpoint SG, TLS 443 from app ranges, account/action scoped endpoint policies | CloudTrail, Flow Logs, endpoint policy review in CI | Service authorization behavior and regional endpoint availability require live validation. |
-| Accidental public exposure: route/SG/public flag changed | Direct attack surface | No public IP launch; only public tier route table; RDS public false; Checkov/TFLint review | AWS Config, Security Hub, CloudTrail (external account controls) | Local static checks do not inspect account drift or applied state. |
-| Logging gap: delivery fails or logs are inaccessible | Delayed detection/forensics | Encrypted Flow Logs group, ALB access logging, scoped writer roles, retention | ALB/ASG/RDS alarms; log-delivery health must be checked in AWS | Delivery and alert routing cannot be proven without deployment; no incident-response automation here. |
+| Accidental public exposure: route/SG/public flag changed | Direct attack surface | No public IP launch; only public tier route table; RDS public false; Checkov/TFLint review | AWS Config, Security Hub, CloudTrail (external account controls) | Monitor configuration drift in the account. |
+| Logging gap: delivery fails or logs are inaccessible | Delayed detection/forensics | Encrypted Flow Logs group, ALB access logging, scoped writer roles, retention | ALB/ASG/RDS alarms; log-delivery health must be checked in AWS | Check delivery metrics and route a test alert to the on-call destination. |
 
-## Validation report policy
+## Validation and operations
 
-Report four categories separately: (1) checks actually passed locally, (2) static findings still needing remediation, (3) checks that require AWS deployment/runtime (database connectivity, ALB health, SSM session, Flow Log delivery, endpoint reachability), and (4) offline assumptions (AMI/region service availability, ACM certificate, bucket global uniqueness, IAM/service authorization, costs). Terraform `plan` is read-only but may call AWS data sources and needs credentials/network access; with the $0/no-account-access rule, this repo must not claim a successful plan. No apply is permitted.
-
-## Acceptance status
-
-- [x] Topology, CIDR/subnet allocation, per-tier routing, NAT trade-off, traffic paths, security boundaries, endpoints, IAM, database, logging, and threat controls are documented before corresponding implementation updates.
-- [x] Terraform modules are separated by network, endpoints, security groups, IAM, compute, database, and observability; no application code is included.
-- [x] Terraform and AWS provider versions are pinned exactly; example tfvars has no password or AWS credential.
-- [ ] `.terraform.lock.hcl` must still be generated and committed; local registry access was blocked.
-- [x] CI is configured for backendless init, validation, TFLint, and Checkov without AWS credentials and without plan/apply.
-- [ ] Provider validation, TFLint, and Checkov have not run locally; see the validation report.
-- [x] No AWS resources were created and no deployment is claimed.
+The [validation report](validation-report.md) lists the Terraform assertions, scanner findings and accepted exceptions. The [operations guide](../README.md#deploy-and-destroy) covers cost review, certificate selection, health checks and cleanup.

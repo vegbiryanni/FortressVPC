@@ -1,5 +1,5 @@
-# Accepted design decisions for this lab repository. Each exception mirrors an inline
-# Checkov skip in modules/compute/main.tf and is explained in README.md.
+# Accepted design decisions for FortressVPC. Each exception mirrors an inline
+# Checkov skip in modules/compute/main.tf and is explained in docs/validation-report.md.
 misconfigurations:
   - id: AVD-AWS-0053
     paths:
@@ -12,5 +12,5 @@ misconfigurations:
       - "modules/compute/main.tf"
     statement: >-
       The ALB access-log bucket deliberately uses SSE-S3. A customer-managed KMS key adds a
-      monthly CMK charge outside the zero-budget scope; public access is blocked and logs
+      monthly charge. The bucket blocks public access and logs
       expire after 90 days.

@@ -6,13 +6,13 @@ data "aws_region" "current" {}
 data "aws_partition" "current" {}
 
 # This bucket only receives ELB access logs. Cross-region replication, access logging of the
-# log bucket itself, event notifications and a CMK are deliberate non-goals for this budget design
+# log bucket itself, event notifications and a CMK are deliberate non-goals for this regional access-log bucket
 # (README.md: SSE-S3, public access blocked, 90-day expiry).
 resource "aws_s3_bucket" "alb_access_logs" {
   #checkov:skip=CKV2_AWS_62:ELB access-log bucket has no consumers that need S3 event notifications
   #checkov:skip=CKV_AWS_144:access-log bucket is regional by design; cross-region replication is out of scope
   #checkov:skip=CKV_AWS_18:log-bucket access logging would require a second logging bucket (recursive)
-  #checkov:skip=CKV_AWS_145:SSE-S3 is the documented default; a CMK adds monthly cost outside the zero-budget scope
+  #checkov:skip=CKV_AWS_145:SSE-S3 is the documented default; a customer-managed key adds a monthly charge
   bucket        = "${var.name}-alb-logs-${data.aws_caller_identity.current.account_id}-${data.aws_region.current.region}"
   force_destroy = var.alb_logs_force_destroy
   tags          = merge(var.tags, { Name = "${var.name}-alb-access-logs" })
@@ -88,10 +88,9 @@ resource "aws_s3_bucket_policy" "alb_access_logs" {
   bucket = aws_s3_bucket.alb_access_logs.id
   policy = data.aws_iam_policy_document.alb_access_logs.json
 }
-# AWS WAF is an intentional future decision (architecture blueprint): it carries an ongoing
-# monthly cost and needs a registered domain, neither of which is part of this zero-budget project.
+# Evaluate AWS WAF separately based on application risks and recurring costs.
 resource "aws_lb" "this" {
-  #checkov:skip=CKV2_AWS_28:WAF is an explicit out-of-scope / future decision for this zero-budget design
+  #checkov:skip=CKV2_AWS_28:WAF rules and costs are evaluated separately for each application
   name                       = "${var.name}-alb"
   internal                   = false
   load_balancer_type         = "application"

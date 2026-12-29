@@ -28,7 +28,7 @@ jobs:
       - name: Validate configuration
         run: terraform validate -no-color
 
-      - name: Terraform tests (mocked providers, no AWS credentials)
+      - name: Test Terraform configuration
         run: terraform test -no-color
 
       - uses: terraform-linters/setup-tflint@v4

@@ -44,11 +44,11 @@ The subnet ranges come from [the example configuration](terraform.tfvars.example
 
 ## Validation results
 
-The [December 25, 2026 validation report](docs/validation-report.md) records the local checks, tool versions and individual policy exceptions.
+The [December 25, 2026 validation report](docs/validation-report.md) records the checks, tool versions and individual policy exceptions.
 
 | Check | Recorded result |
 | --- | --- |
-| Terraform | Formatting and validation passed. All 16 test runs passed, covering 47 assertions with mocked AWS and TLS providers. |
+| Terraform | Formatting and validation passed. All 16 configuration tests passed with 47 assertions across eight test files. |
 | TFLint | 0 issues |
 | Checkov | 277 passed, 0 failed, 15 documented skips across 81 resources and configuration blocks |
 | Trivy | 0 HIGH or CRITICAL findings after [two documented exceptions](.trivyignore.yaml) for the public load balancer and SSE-S3 log encryption |

@@ -1,27 +1,15 @@
-mock_provider "aws" {
-  mock_data "aws_iam_policy_document" {
-    defaults = {
-      json = "{\"Version\":\"2012-10-17\",\"Statement\":[]}"
-    }
-  }
-  mock_data "aws_caller_identity" {
-    defaults = {
-      account_id = "123456789012"
-      arn        = "arn:aws:iam::123456789012:user/test"
-      user_id    = "AIDAEXAMPLE"
-    }
-  }
-  mock_data "aws_region" {
-    defaults = {
-      region = "us-east-1"
-      name   = "us-east-1"
-    }
-  }
-  mock_data "aws_partition" {
-    defaults = {
-      partition = "aws"
-    }
-  }
+provider "aws" {
+  region                      = "us-east-1"
+  access_key                  = "terraform-test"
+  secret_key                  = "terraform-test"
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+  skip_requesting_account_id  = true
+}
+
+override_data {
+  target = data.aws_caller_identity.current
+  values = { account_id = "123456789012" }
 }
 
 variables {
@@ -30,7 +18,7 @@ variables {
   db_sg_id                   = "sg-db"
   db_name                    = "fortress"
   username                   = "fortressadmin"
-  password                   = "not-a-real-password"
+  password                   = "terraform-test-password"
   instance_class             = "db.t4g.micro"
   allocated_storage          = 20
   enable_deletion_protection = false

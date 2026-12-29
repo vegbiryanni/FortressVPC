@@ -7,4 +7,4 @@ Destroy behavior is configurable:
 - `enable_deletion_protection` (lab default `false`, production `true`) applies to the RDS instance.
 - `skip_final_snapshot` (lab default `true`, production `false`) controls whether a final snapshot named `<name>-final-snapshot` is taken on destroy.
 
-The required database password is sensitive in Terraform, but state still contains it. A real deployment would need managed Secrets Manager credentials, encrypted remote state, and rotation. The demo workload does not connect to the database, so no database connectivity test is performed.
+Terraform marks the database password as sensitive but stores it in state. Encrypt remote state, restrict access and plan credential rotation. To verify connectivity, connect from the application tier with a PostgreSQL client using TLS. The web health check covers the HTTP service.

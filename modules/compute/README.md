@@ -16,4 +16,4 @@ Creates the internet-facing ALB, the ALB access-log bucket, the launch template,
 2. installs and starts a hardened systemd unit (`fortressvpc-demo.service`, `DynamicUser=yes`) on `APP_PORT`;
 3. enables the preinstalled Amazon Linux 2023 SSM agent so Session Manager can be used if IAM/SSM access is granted.
 
-`GET /health` returns `200 ok` and `GET /` returns a small status page with the instance hostname. The demo does **not** connect to RDS; it exists so the ALB target group becomes healthy and the stack serves a page end to end. It needs no internet egress, so it works with NAT disabled and the default SSM/S3 endpoints.
+`GET /health` returns `200 ok` and `GET /` returns a small status page with the instance hostname. The ALB checks the HTTP service independently of database availability. It needs no internet egress, so it works with NAT disabled and the default SSM/S3 endpoints.
