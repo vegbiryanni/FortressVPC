@@ -8,7 +8,7 @@ variable "aws_region" {
 }
 variable "enable_nat_gateway" {
   type        = bool
-  description = "Create one billable NAT Gateway per AZ for optional general app egress. Keep false for the zero-spend design."
+  description = "Create one billable NAT Gateway per AZ for optional general app egress. Leave disabled to keep the application subnets without an internet route."
   default     = false
 }
 variable "project_name" {
