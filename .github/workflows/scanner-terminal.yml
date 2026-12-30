@@ -34,9 +34,10 @@ jobs:
           curl -fsSLO --retry 3 "$url/$pkg"
           curl -fsSL --retry 3 "$url/trivy_0.77.0_checksums.txt" | grep -F "$pkg" | sha256sum -c -
           tar xzf "$pkg" trivy
-      - name: Prepare scan inputs
-        run: |
-          tflint --init --config="$PWD/.tflint.hcl"
+      - name: Initialize the AWS ruleset
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: tflint --init --config="$PWD/.tflint.hcl"
       - name: Run scanners inside xterm
         run: |
           mkdir "$RUNNER_TEMP/results"
