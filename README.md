@@ -46,13 +46,15 @@ The subnet ranges come from [the example configuration](terraform.tfvars.example
 
 ## Validation results
 
-The [December 25, 2026 validation report](docs/validation-report.md) records the checks, tool versions and individual policy exceptions.
+**Terminal screenshots** · [Checkov](evidence/screenshots/checkov.png) · [TFLint](evidence/screenshots/tflint.png) · [Trivy](evidence/screenshots/trivy.png)
+
+The scanner rows reflect the [December 30, 2026 rerun](evidence/README.md#scanner-terminal-results). The [December 25 validation report](docs/validation-report.md) describes each policy exception.
 
 | Check | Recorded result |
 | --- | --- |
 | Terraform | Formatting and validation passed. All 16 configuration tests passed with 47 assertions across eight test files. |
 | TFLint | 0 issues |
-| Checkov | 277 passed, 0 failed, 15 documented skips across 81 resources and configuration blocks |
+| Checkov | 285 passed, 0 failed, 15 documented skips across 81 resources and configuration blocks |
 | Trivy | 0 HIGH or CRITICAL findings after [two documented exceptions](.trivyignore.yaml) for the public load balancer and SSE-S3 log encryption |
 | Python service | `/health` returned HTTP 200 with `ok`, `/` served the status page and an unknown path returned HTTP 404. |
 

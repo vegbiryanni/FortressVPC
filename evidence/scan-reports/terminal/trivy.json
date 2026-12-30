@@ -1,0 +1,34 @@
+{
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "CreatedAt": "2026-12-30T06:17:39.021050766Z",
+  "ArtifactName": ".",
+  "image": null,
+  "targets": [
+    {
+      "Target": ".",
+      "Type": "terraform",
+      "Class": "config",
+      "MisconfSummary": {
+        "Successes": 43,
+        "Failures": 0
+      },
+      "findings": 0
+    },
+    {
+      "Target": "modules/compute/main.tf",
+      "Type": "terraform",
+      "Class": "config",
+      "MisconfSummary": null,
+      "findings": 0
+    },
+    {
+      "Target": "modules/database/main.tf",
+      "Type": "terraform",
+      "Class": "config",
+      "MisconfSummary": null,
+      "findings": 0
+    }
+  ]
+}

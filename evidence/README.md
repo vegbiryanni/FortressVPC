@@ -6,7 +6,23 @@
 
 [![GitHub Actions run 9 with both jobs passing](screenshots/actions.png)](https://github.com/vegbiryanni/FortressVPC/actions/runs/52570202326)
 
-The GitHub run finished on December 29, 2026 UTC. The reports below were collected on December 30, 2026 UTC. Run each block from a fresh checkout of `a3d9553e31d52aeb16adb552c036baa0c5137bb4`. Use a separate checkout for the negative control.
+## Scanner terminal results
+
+[Actions run 52693286875](https://github.com/vegbiryanni/FortressVPC/actions/runs/52693286875) · [Source 178198511f46](https://github.com/vegbiryanni/FortressVPC/tree/178198511f46d913491a69ee61f06e93459cbf42) · December 30, 2026 UTC
+
+**Files** · [Workflow](../.github/workflows/scanner-terminal.yml), [capture script](terminal/scan.sh), [Checkov settings](../.checkov.yaml) and [TFLint rules](../.tflint.hcl). Checkov and Trivy read the [root configuration](../main.tf) and [modules](../modules/). Trivy applies the two [documented exceptions](../.trivyignore.yaml).
+
+**Repeat the scans** · Open **Actions → Scanner terminal evidence → Run workflow** and choose the branch. The job runs Checkov 3.4.17, TFLint 0.66.0 with AWS ruleset 0.50.0 and Trivy 0.77.0 inside xterm. Download `scanner-results` from the completed run. Each PNG shows the command, revision, UTC time and terminal output. Trivy renders its table from the same scan that produced the JSON summary.
+
+| Scan | Result | Evidence |
+| --- | --- | --- |
+| Checkov | 285 passed, 0 failed, 15 skipped | [Terminal](screenshots/checkov.png) · [JSON](scan-reports/terminal/checkov.json) |
+| TFLint | 0 issues, 0 errors | [Terminal](screenshots/tflint.png) · [JSON](scan-reports/terminal/tflint.json) |
+| Trivy | 0 HIGH or CRITICAL findings | [Terminal](screenshots/trivy.png) · [JSON](scan-reports/terminal/trivy.json) |
+
+## Terraform and CI reproduction
+
+The earlier CI run finished on December 29, 2026 UTC. The reports in sections 1–6 were collected on December 30, 2026 UTC. Run each block from a fresh checkout of `a3d9553e31d52aeb16adb552c036baa0c5137bb4`. Use a separate checkout for the negative control.
 
 ## 1. Reproduce the two CI jobs
 
