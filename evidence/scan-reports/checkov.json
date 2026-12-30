@@ -1,0 +1,3017 @@
+{
+  "summary": {
+    "passed": 285,
+    "failed": 0,
+    "skipped": 15,
+    "parsing_errors": 0,
+    "resource_count": 81,
+    "checkov_version": "3.4.17"
+  },
+  "results": {
+    "passed_checks": [
+      {
+        "check_id": "CKV_AWS_233",
+        "resource": "module.certificate.aws_acm_certificate.self_signed",
+        "file": "modules/certificate/main.tf",
+        "lines": [
+          23,
+          31
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_234",
+        "resource": "module.certificate.aws_acm_certificate.self_signed",
+        "file": "modules/certificate/main.tf",
+        "lines": [
+          23,
+          31
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_93",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_53",
+        "resource": "module.compute.aws_s3_bucket_public_access_block.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          24,
+          30
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_54",
+        "resource": "module.compute.aws_s3_bucket_public_access_block.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          24,
+          30
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_55",
+        "resource": "module.compute.aws_s3_bucket_public_access_block.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          24,
+          30
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_56",
+        "resource": "module.compute.aws_s3_bucket_public_access_block.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          24,
+          30
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_300",
+        "resource": "module.compute.aws_s3_bucket_lifecycle_configuration.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          41,
+          50
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_93",
+        "resource": "module.compute.aws_s3_bucket_policy.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          87,
+          90
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_328",
+        "resource": "module.compute.aws_lb.this",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          92,
+          114
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_131",
+        "resource": "module.compute.aws_lb.this",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          92,
+          114
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_91",
+        "resource": "module.compute.aws_lb.this",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          92,
+          114
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_261",
+        "resource": "module.compute.aws_lb_target_group.app",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          115,
+          133
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_2",
+        "resource": "module.compute.aws_lb_listener.https",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          134,
+          144
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_2",
+        "resource": "module.compute.aws_lb_listener.http_redirect",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          145,
+          157
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_46",
+        "resource": "module.compute.aws_launch_template.app",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          158,
+          191
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_88",
+        "resource": "module.compute.aws_launch_template.app",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          158,
+          191
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_79",
+        "resource": "module.compute.aws_launch_template.app",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          158,
+          191
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_341",
+        "resource": "module.compute.aws_launch_template.app",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          158,
+          191
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_315",
+        "resource": "module.compute.aws_autoscaling_group.app",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          192,
+          221
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_153",
+        "resource": "module.compute.aws_autoscaling_group.app",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          192,
+          221
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_393",
+        "resource": "module.database.aws_iam_role.rds_monitoring",
+        "file": "modules/database/main.tf",
+        "lines": [
+          18,
+          22
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_274",
+        "resource": "module.database.aws_iam_role.rds_monitoring",
+        "file": "modules/database/main.tf",
+        "lines": [
+          18,
+          22
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_61",
+        "resource": "module.database.aws_iam_role.rds_monitoring",
+        "file": "modules/database/main.tf",
+        "lines": [
+          18,
+          22
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_60",
+        "resource": "module.database.aws_iam_role.rds_monitoring",
+        "file": "modules/database/main.tf",
+        "lines": [
+          18,
+          22
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_274",
+        "resource": "module.database.aws_iam_role_policy_attachment.rds_monitoring",
+        "file": "modules/database/main.tf",
+        "lines": [
+          23,
+          26
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_227",
+        "resource": "module.database.aws_kms_key.db",
+        "file": "modules/database/main.tf",
+        "lines": [
+          61,
+          67
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_33",
+        "resource": "module.database.aws_kms_key.db",
+        "file": "modules/database/main.tf",
+        "lines": [
+          61,
+          67
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_7",
+        "resource": "module.database.aws_kms_key.db",
+        "file": "modules/database/main.tf",
+        "lines": [
+          61,
+          67
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_133",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_129",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_226",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_211",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_16",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_118",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_161",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_354",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_353",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_157",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_17",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_388",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.endpoints.aws_security_group.interface",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          42,
+          48
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_382",
+        "resource": "module.endpoints.aws_security_group.interface",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          42,
+          48
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.endpoints.aws_security_group.interface",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          42,
+          48
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.endpoints.aws_security_group.interface",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          42,
+          48
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.endpoints.aws_security_group.interface",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          42,
+          48
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.endpoints.aws_security_group.interface",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          42,
+          48
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[0]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[0]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[0]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[0]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[0]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[1]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[1]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[1]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[1]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.endpoints.aws_vpc_security_group_ingress_rule.https_from_app[1]",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          50,
+          58
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_393",
+        "resource": "module.iam.aws_iam_role.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          10,
+          14
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_274",
+        "resource": "module.iam.aws_iam_role.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          10,
+          14
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_61",
+        "resource": "module.iam.aws_iam_role.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          10,
+          14
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_60",
+        "resource": "module.iam.aws_iam_role.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          10,
+          14
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_62",
+        "resource": "module.iam.aws_iam_role_policy.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          40,
+          44
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_63",
+        "resource": "module.iam.aws_iam_role_policy.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          40,
+          44
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_130",
+        "resource": "module.network.aws_subnet.public[0]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          60,
+          67
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_130",
+        "resource": "module.network.aws_subnet.app[0]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          68,
+          75
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_130",
+        "resource": "module.network.aws_subnet.db[0]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          76,
+          83
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_130",
+        "resource": "module.network.aws_subnet.public[1]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          60,
+          67
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_130",
+        "resource": "module.network.aws_subnet.app[1]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          68,
+          75
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_130",
+        "resource": "module.network.aws_subnet.db[1]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          76,
+          83
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_227",
+        "resource": "module.observability.aws_kms_key.logs",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          38,
+          44
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_33",
+        "resource": "module.observability.aws_kms_key.logs",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          38,
+          44
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_7",
+        "resource": "module.observability.aws_kms_key.logs",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          38,
+          44
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_158",
+        "resource": "module.observability.aws_cloudwatch_log_group.flow",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          47,
+          53
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_66",
+        "resource": "module.observability.aws_cloudwatch_log_group.flow",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          47,
+          53
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_393",
+        "resource": "module.observability.aws_iam_role.flow",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          73,
+          77
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_274",
+        "resource": "module.observability.aws_iam_role.flow",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          73,
+          77
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_61",
+        "resource": "module.observability.aws_iam_role.flow",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          73,
+          77
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_60",
+        "resource": "module.observability.aws_iam_role.flow",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          73,
+          77
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_62",
+        "resource": "module.observability.aws_iam_role_policy.flow",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          88,
+          92
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_63",
+        "resource": "module.observability.aws_iam_role_policy.flow",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          88,
+          92
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_319",
+        "resource": "module.observability.aws_cloudwatch_metric_alarm.alb_5xx",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          103,
+          115
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_319",
+        "resource": "module.observability.aws_cloudwatch_metric_alarm.unhealthy_hosts",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          116,
+          131
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_319",
+        "resource": "module.observability.aws_cloudwatch_metric_alarm.target_5xx",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          132,
+          147
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_319",
+        "resource": "module.observability.aws_cloudwatch_metric_alarm.db_cpu",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          148,
+          160
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_319",
+        "resource": "module.observability.aws_cloudwatch_metric_alarm.db_free_storage",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          161,
+          173
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_319",
+        "resource": "module.observability.aws_cloudwatch_metric_alarm.db_connections",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          174,
+          186
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_319",
+        "resource": "module.observability.aws_cloudwatch_metric_alarm.asg_capacity",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          187,
+          199
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_1",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_358",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_107",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_108",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_110",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_283",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_111",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_49",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_security_group.alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_382",
+        "resource": "module.security.aws_security_group.alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.security.aws_security_group.alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.security.aws_security_group.alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.security.aws_security_group.alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.security.aws_security_group.alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_https",
+        "file": "modules/security/main.tf",
+        "lines": [
+          9,
+          16
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_https",
+        "file": "modules/security/main.tf",
+        "lines": [
+          9,
+          16
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_https",
+        "file": "modules/security/main.tf",
+        "lines": [
+          9,
+          16
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_https",
+        "file": "modules/security/main.tf",
+        "lines": [
+          9,
+          16
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_https",
+        "file": "modules/security/main.tf",
+        "lines": [
+          9,
+          16
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_http_redirect",
+        "file": "modules/security/main.tf",
+        "lines": [
+          17,
+          25
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_http_redirect",
+        "file": "modules/security/main.tf",
+        "lines": [
+          17,
+          25
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_http_redirect",
+        "file": "modules/security/main.tf",
+        "lines": [
+          17,
+          25
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_http_redirect",
+        "file": "modules/security/main.tf",
+        "lines": [
+          17,
+          25
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_security_group.app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          26,
+          33
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_382",
+        "resource": "module.security.aws_security_group.app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          26,
+          33
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.security.aws_security_group.app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          26,
+          33
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.security.aws_security_group.app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          26,
+          33
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.security.aws_security_group.app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          26,
+          33
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.security.aws_security_group.app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          26,
+          33
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.app_from_alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          34,
+          41
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.app_from_alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          34,
+          41
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.app_from_alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          34,
+          41
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.app_from_alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          34,
+          41
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.app_from_alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          34,
+          41
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_security_group.db",
+        "file": "modules/security/main.tf",
+        "lines": [
+          42,
+          49
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_382",
+        "resource": "module.security.aws_security_group.db",
+        "file": "modules/security/main.tf",
+        "lines": [
+          42,
+          49
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.security.aws_security_group.db",
+        "file": "modules/security/main.tf",
+        "lines": [
+          42,
+          49
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.security.aws_security_group.db",
+        "file": "modules/security/main.tf",
+        "lines": [
+          42,
+          49
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.security.aws_security_group.db",
+        "file": "modules/security/main.tf",
+        "lines": [
+          42,
+          49
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.security.aws_security_group.db",
+        "file": "modules/security/main.tf",
+        "lines": [
+          42,
+          49
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.db_from_app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          50,
+          57
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.db_from_app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          50,
+          57
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.db_from_app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          50,
+          57
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.db_from_app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          50,
+          57
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_277",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.db_from_app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          50,
+          57
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.alb_to_app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          58,
+          65
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_382",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.alb_to_app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          58,
+          65
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.app_to_db",
+        "file": "modules/security/main.tf",
+        "lines": [
+          66,
+          73
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_382",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.app_to_db",
+        "file": "modules/security/main.tf",
+        "lines": [
+          66,
+          73
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.app_to_endpoint",
+        "file": "modules/security/main.tf",
+        "lines": [
+          74,
+          81
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_382",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.app_to_endpoint",
+        "file": "modules/security/main.tf",
+        "lines": [
+          74,
+          81
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.app_to_s3_endpoint",
+        "file": "modules/security/main.tf",
+        "lines": [
+          82,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_382",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.app_to_s3_endpoint",
+        "file": "modules/security/main.tf",
+        "lines": [
+          82,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_23",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.app_https_via_optional_nat",
+        "file": "modules/security/main.tf",
+        "lines": [
+          90,
+          98
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_382",
+        "resource": "module.security.aws_vpc_security_group_egress_rule.app_https_via_optional_nat",
+        "file": "modules/security/main.tf",
+        "lines": [
+          90,
+          98
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_41",
+        "resource": "aws.default",
+        "file": "provider.tf",
+        "lines": [
+          1,
+          6
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_41",
+        "resource": "aws.default",
+        "file": "tests/certificate.tftest.hcl",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_41",
+        "resource": "aws.default",
+        "file": "tests/compute.tftest.hcl",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_41",
+        "resource": "aws.default",
+        "file": "tests/database.tftest.hcl",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_41",
+        "resource": "aws.default",
+        "file": "tests/endpoints.tftest.hcl",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_41",
+        "resource": "aws.default",
+        "file": "tests/network.tftest.hcl",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_41",
+        "resource": "aws.default",
+        "file": "tests/observability.tftest.hcl",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_41",
+        "resource": "aws.default",
+        "file": "tests/root.tftest.hcl",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_41",
+        "resource": "aws.default",
+        "file": "tests/security.tftest.hcl",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_71",
+        "resource": "module.certificate.aws_acm_certificate.self_signed",
+        "file": "modules/certificate/main.tf",
+        "lines": [
+          23,
+          31
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_20",
+        "resource": "module.compute.aws_lb.this",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          92,
+          114
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_35",
+        "resource": "module.network.aws_route_table.public",
+        "file": "modules/network/main.tf",
+        "lines": [
+          84,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_35",
+        "resource": "module.network.aws_route.public_default",
+        "file": "modules/network/main.tf",
+        "lines": [
+          88,
+          92
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_35",
+        "resource": "module.network.aws_route_table.app[0]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          98,
+          102
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_35",
+        "resource": "module.network.aws_route.app_nat",
+        "file": "modules/network/main.tf",
+        "lines": [
+          108,
+          113
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_35",
+        "resource": "module.network.aws_route_table.db",
+        "file": "modules/network/main.tf",
+        "lines": [
+          114,
+          117
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_35",
+        "resource": "module.network.aws_route_table.app[1]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          98,
+          102
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_56",
+        "resource": "module.iam.aws_iam_role.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          10,
+          14
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_74",
+        "resource": "module.compute.aws_lb_listener.https",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          134,
+          144
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_74",
+        "resource": "module.compute.aws_lb_listener.http_redirect",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          145,
+          157
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_60",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_76",
+        "resource": "module.compute.aws_lb.this",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          92,
+          114
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_69",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_65",
+        "resource": "module.compute.aws_s3_bucket_ownership_controls.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          31,
+          34
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.compute.aws_iam_policy_document.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          51,
+          86
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.database.aws_iam_policy_document.rds_monitoring_assume",
+        "file": "modules/database/main.tf",
+        "lines": [
+          4,
+          17
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.endpoints.aws_iam_policy_document.s3_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          24,
+          40
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.endpoints.aws_iam_policy_document.interface_endpoint",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          72,
+          89
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.iam.aws_iam_policy_document.assume_ec2",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          1,
+          9
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.iam.aws_iam_policy_document.instance",
+        "file": "modules/iam/main.tf",
+        "lines": [
+          18,
+          39
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.observability.aws_iam_policy_document.flow_assume",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          54,
+          72
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "resource": "module.observability.aws_iam_policy_document.flow_write",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          78,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_103",
+        "resource": "module.compute.aws_lb_listener.https",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          134,
+          144
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_103",
+        "resource": "module.compute.aws_lb_listener.http_redirect",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          145,
+          157
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_61",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_378",
+        "resource": "module.compute.aws_lb_target_group.app",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          115,
+          133
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_5",
+        "resource": "module.endpoints.aws_security_group.interface",
+        "file": "modules/endpoints/main.tf",
+        "lines": [
+          42,
+          48
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_6",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_44",
+        "resource": "module.network.aws_route_table.public",
+        "file": "modules/network/main.tf",
+        "lines": [
+          84,
+          87
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_44",
+        "resource": "module.network.aws_route.public_default",
+        "file": "modules/network/main.tf",
+        "lines": [
+          88,
+          92
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_44",
+        "resource": "module.network.aws_route_table.app[0]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          98,
+          102
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_44",
+        "resource": "module.network.aws_route.app_nat",
+        "file": "modules/network/main.tf",
+        "lines": [
+          108,
+          113
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_44",
+        "resource": "module.network.aws_route_table.db",
+        "file": "modules/network/main.tf",
+        "lines": [
+          114,
+          117
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_44",
+        "resource": "module.network.aws_route_table.app[1]",
+        "file": "modules/network/main.tf",
+        "lines": [
+          98,
+          102
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_19",
+        "resource": "module.network.aws_eip.nat",
+        "file": "modules/network/main.tf",
+        "lines": [
+          48,
+          52
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_64",
+        "resource": "module.database.aws_kms_key.db",
+        "file": "modules/database/main.tf",
+        "lines": [
+          61,
+          67
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_64",
+        "resource": "module.observability.aws_kms_key.logs",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          38,
+          44
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_20",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_30",
+        "resource": "module.database.aws_db_instance.this",
+        "file": "modules/database/main.tf",
+        "lines": [
+          88,
+          121
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_57",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_21",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV_AWS_19",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "PASSED"
+      },
+      {
+        "check_id": "CKV2_AWS_12",
+        "resource": "module.network.aws_vpc.this",
+        "file": "modules/network/main.tf",
+        "lines": [
+          1,
+          21
+        ],
+        "result": "PASSED"
+      }
+    ],
+    "failed_checks": [],
+    "skipped_checks": [
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.database.aws_iam_policy_document.kms_key",
+        "file": "modules/database/main.tf",
+        "lines": [
+          29,
+          60
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV_AWS_338",
+        "resource": "module.observability.aws_cloudwatch_log_group.flow",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          47,
+          53
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV_AWS_109",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV_AWS_356",
+        "resource": "module.observability.aws_iam_policy_document.logs_key",
+        "file": "modules/observability/main.tf",
+        "lines": [
+          6,
+          37
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV_AWS_260",
+        "resource": "module.security.aws_vpc_security_group_ingress_rule.alb_http_redirect",
+        "file": "modules/security/main.tf",
+        "lines": [
+          17,
+          25
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV2_AWS_62",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV2_AWS_28",
+        "resource": "module.compute.aws_lb.this",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          92,
+          114
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV_AWS_18",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV_AWS_144",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV2_AWS_5",
+        "resource": "module.security.aws_security_group.alb",
+        "file": "modules/security/main.tf",
+        "lines": [
+          1,
+          8
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV2_AWS_5",
+        "resource": "module.security.aws_security_group.app",
+        "file": "modules/security/main.tf",
+        "lines": [
+          26,
+          33
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV2_AWS_5",
+        "resource": "module.security.aws_security_group.db",
+        "file": "modules/security/main.tf",
+        "lines": [
+          42,
+          49
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV2_AWS_11",
+        "resource": "module.network.aws_vpc.this",
+        "file": "modules/network/main.tf",
+        "lines": [
+          1,
+          21
+        ],
+        "result": "SKIPPED"
+      },
+      {
+        "check_id": "CKV_AWS_145",
+        "resource": "module.compute.aws_s3_bucket.alb_access_logs",
+        "file": "modules/compute/main.tf",
+        "lines": [
+          11,
+          19
+        ],
+        "result": "SKIPPED"
+      }
+    ]
+  }
+}

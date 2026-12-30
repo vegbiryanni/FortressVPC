@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><testsuites>
+  <testsuite name="tests\network.tftest.hcl" tests="2" skipped="0" failures="1" errors="0">
+    <testcase name="defaults_create_two_az_tiers_without_nat" classname="tests\network.tftest.hcl" time="0.0672601" timestamp="2026-12-30T05:44:47Z">
+      <failure message="1 of 5 assertions failed: NAT gateways, EIPs and NAT routes must not be created while enable_nat_gateway is false."><![CDATA[
+Error: Test assertion failed
+
+  on tests\network.tftest.hcl line 44, in run "defaults_create_two_az_tiers_without_nat":
+  44:     condition     = length(aws_nat_gateway.this) == 0 && length(aws_eip.nat) == 0 && length(aws_route.app_nat) == 0
+    ├────────────────
+
+
+NAT gateways, EIPs and NAT routes must not be created while enable_nat_gateway
+is false.
+]]></failure>
+    </testcase>
+    <testcase name="nat_enabled_adds_one_gateway_per_az" classname="tests\network.tftest.hcl" time="0.0376175" timestamp="2026-12-30T05:44:47Z"></testcase>
+  </testsuite>
+</testsuites>

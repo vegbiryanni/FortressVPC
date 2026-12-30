@@ -1,0 +1,42 @@
+tests\certificate.tftest.hcl... in progress
+  run "generates_rsa_self_signed_certificate_for_acm_import"... pass
+tests\certificate.tftest.hcl... tearing down
+tests\certificate.tftest.hcl... pass
+tests\compute.tftest.hcl... in progress
+  run "alb_terminates_tls_and_targets_http_health_endpoint"... pass
+  run "launch_template_is_hardened_and_runs_demo_service"... pass
+  run "log_bucket_is_private_and_versioned"... pass
+  run "lifecycle_settings_are_configurable"... pass
+tests\compute.tftest.hcl... tearing down
+tests\compute.tftest.hcl... pass
+tests\database.tftest.hcl... in progress
+  run "rds_defaults_are_private_encrypted_and_multi_az"... pass
+  run "production_style_destroy_protections"... pass
+tests\database.tftest.hcl... tearing down
+tests\database.tftest.hcl... pass
+tests\endpoints.tftest.hcl... in progress
+  run "creates_three_interface_endpoints_and_one_s3_gateway_endpoint"... pass
+tests\endpoints.tftest.hcl... tearing down
+tests\endpoints.tftest.hcl... pass
+tests\network.tftest.hcl... in progress
+  run "defaults_create_two_az_tiers_without_nat"... pass
+  run "nat_enabled_adds_one_gateway_per_az"... pass
+tests\network.tftest.hcl... tearing down
+tests\network.tftest.hcl... pass
+tests\observability.tftest.hcl... in progress
+  run "flow_logs_are_encrypted_and_retained_for_90_days"... pass
+  run "alarms_cover_alb_rds_and_asg"... pass
+tests\observability.tftest.hcl... tearing down
+tests\observability.tftest.hcl... pass
+tests\root.tftest.hcl... in progress
+  run "default_lab_uses_self_signed_certificate"... pass
+  run "provided_certificate_skips_self_signed_module"... pass
+tests\root.tftest.hcl... tearing down
+tests\root.tftest.hcl... pass
+tests\security.tftest.hcl... in progress
+  run "default_rules_limit_ingress_and_egress"... pass
+  run "nat_enabled_adds_https_egress_rule"... pass
+tests\security.tftest.hcl... tearing down
+tests\security.tftest.hcl... pass
+
+Success! 16 passed, 0 failed.

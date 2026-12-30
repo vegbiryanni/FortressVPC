@@ -1,0 +1,16 @@
+GitHub Actions job 162657606183
+2026-12-29T16:59:21.5503241Z Error: missing or corrupted provider plugins:
+2026-12-29T16:59:21.5504681Z   - registry.terraform.io/hashicorp/aws: the cached package for registry.terraform.io/hashicorp/aws 6.74.0 (in .terraform/providers) does not match any of the checksums recorded in the dependency lock file
+2026-12-29T16:59:21.5506442Z   - registry.terraform.io/hashicorp/tls: the cached package for registry.terraform.io/hashicorp/tls 4.4.2 (in .terraform/providers) does not match any of the checksums recorded in the dependency lock file
+
+GitHub Actions job 162659989644
+2026-12-29T17:02:59.7233762Z Success! The configuration is valid.
+2026-12-29T17:03:04.8559964Z Success! 16 passed, 0 failed.
+2026-12-29T17:03:07.6343413Z Installed "aws" (source: github.com/terraform-linters/tflint-ruleset-aws, version: 0.50.0)
+
+GitHub Actions job 162659989157
+2026-12-29T17:02:57.4544927Z Passed checks: 285, Failed checks: 0, Skipped checks: 15
+2026-12-29T17:02:58.6046703Z Version: 0.77.0
+2026-12-29T17:03:00.8552866Z │ .                        │ terraform │         0         │
+2026-12-29T17:03:00.8553825Z │ modules/compute/main.tf  │ terraform │         0         │
+2026-12-29T17:03:00.8554809Z │ modules/database/main.tf │ terraform │         0         │

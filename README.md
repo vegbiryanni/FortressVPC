@@ -1,5 +1,7 @@
 # FortressVPC
 
+**[Test evidence · 47 Terraform assertions, scanner reports and CI recovery](evidence/README.md)**
+
 [![IaC static checks](https://github.com/vegbiryanni/FortressVPC/actions/workflows/iac-static.yml/badge.svg)](https://github.com/vegbiryanni/FortressVPC/actions/workflows/iac-static.yml)
 
 **Three-tier AWS networking with Terraform**

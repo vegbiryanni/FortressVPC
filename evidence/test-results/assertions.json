@@ -1,0 +1,102 @@
+{
+  "runs": 16,
+  "assertions": 47,
+  "cases": [
+    {
+      "file": "tests/certificate.tftest.hcl",
+      "run": "generates_rsa_self_signed_certificate_for_acm_import",
+      "assertions": 4,
+      "started": "2026-12-30T05:40:20Z"
+    },
+    {
+      "file": "tests/compute.tftest.hcl",
+      "run": "alb_terminates_tls_and_targets_http_health_endpoint",
+      "assertions": 6,
+      "started": "2026-12-30T05:40:22Z"
+    },
+    {
+      "file": "tests/compute.tftest.hcl",
+      "run": "launch_template_is_hardened_and_runs_demo_service",
+      "assertions": 4,
+      "started": "2026-12-30T05:40:22Z"
+    },
+    {
+      "file": "tests/compute.tftest.hcl",
+      "run": "log_bucket_is_private_and_versioned",
+      "assertions": 2,
+      "started": "2026-12-30T05:40:22Z"
+    },
+    {
+      "file": "tests/compute.tftest.hcl",
+      "run": "lifecycle_settings_are_configurable",
+      "assertions": 2,
+      "started": "2026-12-30T05:40:23Z"
+    },
+    {
+      "file": "tests/database.tftest.hcl",
+      "run": "rds_defaults_are_private_encrypted_and_multi_az",
+      "assertions": 5,
+      "started": "2026-12-30T05:40:23Z"
+    },
+    {
+      "file": "tests/database.tftest.hcl",
+      "run": "production_style_destroy_protections",
+      "assertions": 1,
+      "started": "2026-12-30T05:40:23Z"
+    },
+    {
+      "file": "tests/endpoints.tftest.hcl",
+      "run": "creates_three_interface_endpoints_and_one_s3_gateway_endpoint",
+      "assertions": 3,
+      "started": "2026-12-30T05:40:25Z"
+    },
+    {
+      "file": "tests/network.tftest.hcl",
+      "run": "defaults_create_two_az_tiers_without_nat",
+      "assertions": 5,
+      "started": "2026-12-30T05:40:26Z"
+    },
+    {
+      "file": "tests/network.tftest.hcl",
+      "run": "nat_enabled_adds_one_gateway_per_az",
+      "assertions": 1,
+      "started": "2026-12-30T05:40:26Z"
+    },
+    {
+      "file": "tests/observability.tftest.hcl",
+      "run": "flow_logs_are_encrypted_and_retained_for_90_days",
+      "assertions": 3,
+      "started": "2026-12-30T05:40:27Z"
+    },
+    {
+      "file": "tests/observability.tftest.hcl",
+      "run": "alarms_cover_alb_rds_and_asg",
+      "assertions": 2,
+      "started": "2026-12-30T05:40:27Z"
+    },
+    {
+      "file": "tests/root.tftest.hcl",
+      "run": "default_lab_uses_self_signed_certificate",
+      "assertions": 1,
+      "started": "2026-12-30T05:40:28Z"
+    },
+    {
+      "file": "tests/root.tftest.hcl",
+      "run": "provided_certificate_skips_self_signed_module",
+      "assertions": 1,
+      "started": "2026-12-30T05:40:29Z"
+    },
+    {
+      "file": "tests/security.tftest.hcl",
+      "run": "default_rules_limit_ingress_and_egress",
+      "assertions": 6,
+      "started": "2026-12-30T05:40:30Z"
+    },
+    {
+      "file": "tests/security.tftest.hcl",
+      "run": "nat_enabled_adds_https_egress_rule",
+      "assertions": 1,
+      "started": "2026-12-30T05:40:30Z"
+    }
+  ]
+}

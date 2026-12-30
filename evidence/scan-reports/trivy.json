@@ -1,0 +1,34 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "CreatedAt": "2026-12-30T11:09:06.6371965+05:30",
+  "ArtifactID": "sha256:e6b5797e4c7efd65ab167f2d1f90624a0aa659a2eb457fa77fe812b95ec72491",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "Commit": "a3d9553e31d52aeb16adb552c036baa0c5137bb4"
+  },
+  "Results": [
+    {
+      "Target": ".",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 43,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "modules/compute/main.tf",
+      "Class": "config",
+      "Type": "terraform"
+    },
+    {
+      "Target": "modules/database/main.tf",
+      "Class": "config",
+      "Type": "terraform"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><testsuites>
+  <testsuite name="tests\certificate.tftest.hcl" tests="1" skipped="0" failures="0" errors="0">
+    <testcase name="generates_rsa_self_signed_certificate_for_acm_import" classname="tests\certificate.tftest.hcl" time="0.9601005" timestamp="2026-12-30T05:40:20Z"></testcase>
+  </testsuite>
+  <testsuite name="tests\compute.tftest.hcl" tests="4" skipped="0" failures="0" errors="0">
+    <testcase name="alb_terminates_tls_and_targets_http_health_endpoint" classname="tests\compute.tftest.hcl" time="0.6885685" timestamp="2026-12-30T05:40:22Z"></testcase>
+    <testcase name="launch_template_is_hardened_and_runs_demo_service" classname="tests\compute.tftest.hcl" time="0.1835196" timestamp="2026-12-30T05:40:22Z"></testcase>
+    <testcase name="log_bucket_is_private_and_versioned" classname="tests\compute.tftest.hcl" time="0.1027766" timestamp="2026-12-30T05:40:22Z"></testcase>
+    <testcase name="lifecycle_settings_are_configurable" classname="tests\compute.tftest.hcl" time="0.1596248" timestamp="2026-12-30T05:40:23Z"></testcase>
+  </testsuite>
+  <testsuite name="tests\database.tftest.hcl" tests="2" skipped="0" failures="0" errors="0">
+    <testcase name="rds_defaults_are_private_encrypted_and_multi_az" classname="tests\database.tftest.hcl" time="0.1184727" timestamp="2026-12-30T05:40:23Z"></testcase>
+    <testcase name="production_style_destroy_protections" classname="tests\database.tftest.hcl" time="0.0762639" timestamp="2026-12-30T05:40:23Z"></testcase>
+  </testsuite>
+  <testsuite name="tests\endpoints.tftest.hcl" tests="1" skipped="0" failures="0" errors="0">
+    <testcase name="creates_three_interface_endpoints_and_one_s3_gateway_endpoint" classname="tests\endpoints.tftest.hcl" time="0.2443621" timestamp="2026-12-30T05:40:25Z"></testcase>
+  </testsuite>
+  <testsuite name="tests\network.tftest.hcl" tests="2" skipped="0" failures="0" errors="0">
+    <testcase name="defaults_create_two_az_tiers_without_nat" classname="tests\network.tftest.hcl" time="0.4192964" timestamp="2026-12-30T05:40:26Z"></testcase>
+    <testcase name="nat_enabled_adds_one_gateway_per_az" classname="tests\network.tftest.hcl" time="0.2125186" timestamp="2026-12-30T05:40:26Z"></testcase>
+  </testsuite>
+  <testsuite name="tests\observability.tftest.hcl" tests="2" skipped="0" failures="0" errors="0">
+    <testcase name="flow_logs_are_encrypted_and_retained_for_90_days" classname="tests\observability.tftest.hcl" time="0.1307841" timestamp="2026-12-30T05:40:27Z"></testcase>
+    <testcase name="alarms_cover_alb_rds_and_asg" classname="tests\observability.tftest.hcl" time="0.0809893" timestamp="2026-12-30T05:40:27Z"></testcase>
+  </testsuite>
+  <testsuite name="tests\root.tftest.hcl" tests="2" skipped="0" failures="0" errors="0">
+    <testcase name="default_lab_uses_self_signed_certificate" classname="tests\root.tftest.hcl" time="1.0162994" timestamp="2026-12-30T05:40:28Z"></testcase>
+    <testcase name="provided_certificate_skips_self_signed_module" classname="tests\root.tftest.hcl" time="0.8040613" timestamp="2026-12-30T05:40:29Z"></testcase>
+  </testsuite>
+  <testsuite name="tests\security.tftest.hcl" tests="2" skipped="0" failures="0" errors="0">
+    <testcase name="default_rules_limit_ingress_and_egress" classname="tests\security.tftest.hcl" time="0.0925526" timestamp="2026-12-30T05:40:30Z"></testcase>
+    <testcase name="nat_enabled_adds_https_egress_rule" classname="tests\security.tftest.hcl" time="0.0404167" timestamp="2026-12-30T05:40:30Z"></testcase>
+  </testsuite>
+</testsuites>

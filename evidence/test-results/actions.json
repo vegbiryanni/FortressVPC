@@ -1,0 +1,145 @@
+{
+  "name": "IaC static checks",
+  "id": 52570202326,
+  "html_url": "https://github.com/vegbiryanni/FortressVPC/actions/runs/52570202326",
+  "head_sha": "a3d9553e31d52aeb16adb552c036baa0c5137bb4",
+  "run_started_at": "2026-12-29T17:02:34Z",
+  "updated_at": "2026-12-29T17:03:10Z",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "security-scan",
+      "id": 162659989157,
+      "html_url": "https://github.com/vegbiryanni/FortressVPC/actions/runs/52570202326/job/162659989157",
+      "started_at": "2026-12-29T17:02:41Z",
+      "completed_at": "2026-12-29T17:03:02Z",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2026-12-29T17:02:41Z",
+          "completed_at": "2026-12-29T17:02:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pull ghcr.io/bridgecrewio/checkov:3.4.20",
+          "started_at": "2026-12-29T17:02:42Z",
+          "completed_at": "2026-12-29T17:02:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-29T17:02:48Z",
+          "completed_at": "2026-12-29T17:02:49Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkov scan",
+          "started_at": "2026-12-29T17:02:49Z",
+          "completed_at": "2026-12-29T17:02:57Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Trivy v0.77.0",
+          "started_at": "2026-12-29T17:02:57Z",
+          "completed_at": "2026-12-29T17:02:58Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Trivy configuration scan",
+          "started_at": "2026-12-29T17:02:58Z",
+          "completed_at": "2026-12-29T17:03:00Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-29T17:03:00Z",
+          "completed_at": "2026-12-29T17:03:01Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2026-12-29T17:03:01Z",
+          "completed_at": "2026-12-29T17:03:01Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "terraform",
+      "id": 162659989644,
+      "html_url": "https://github.com/vegbiryanni/FortressVPC/actions/runs/52570202326/job/162659989644",
+      "started_at": "2026-12-29T17:02:40Z",
+      "completed_at": "2026-12-29T17:03:09Z",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2026-12-29T17:02:41Z",
+          "completed_at": "2026-12-29T17:02:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-29T17:02:42Z",
+          "completed_at": "2026-12-29T17:02:43Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run hashicorp/setup-terraform@v3",
+          "started_at": "2026-12-29T17:02:43Z",
+          "completed_at": "2026-12-29T17:02:44Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Format check",
+          "started_at": "2026-12-29T17:02:44Z",
+          "completed_at": "2026-12-29T17:02:44Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize without backend",
+          "started_at": "2026-12-29T17:02:44Z",
+          "completed_at": "2026-12-29T17:02:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate configuration",
+          "started_at": "2026-12-29T17:02:51Z",
+          "completed_at": "2026-12-29T17:02:59Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Terraform configuration",
+          "started_at": "2026-12-29T17:02:59Z",
+          "completed_at": "2026-12-29T17:03:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run terraform-linters/setup-tflint@v4",
+          "started_at": "2026-12-29T17:03:04Z",
+          "completed_at": "2026-12-29T17:03:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "TFLint",
+          "started_at": "2026-12-29T17:03:05Z",
+          "completed_at": "2026-12-29T17:03:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-29T17:03:08Z",
+          "completed_at": "2026-12-29T17:03:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2026-12-29T17:03:08Z",
+          "completed_at": "2026-12-29T17:03:08Z",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}
