@@ -35,10 +35,13 @@ jobs:
         with:
           tflint_version: v0.66.0
 
+      - name: Initialize TFLint rulesets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: tflint --init
+
       - name: TFLint
-        run: |
-          tflint --init
-          tflint --recursive
+        run: tflint --recursive
 
   security-scan:
     runs-on: ubuntu-latest
