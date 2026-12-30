@@ -1,0 +1,49 @@
+name: Scanner terminal evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/scanner-terminal.yml', 'evidence/terminal/scan.sh']
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.66.0
+      - name: Install Checkov, Trivy and terminal tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qy --no-install-recommends xterm xvfb xauth imagemagick fonts-dejavu-core
+          python -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install -q checkov==3.4.17
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+          cd "$RUNNER_TEMP/tools/bin"
+          url=https://github.com/aquasecurity/trivy/releases/download/v0.77.0
+          pkg=trivy_0.77.0_Linux-64bit.tar.gz
+          curl -fsSLO --retry 3 "$url/$pkg"
+          curl -fsSL --retry 3 "$url/trivy_0.77.0_checksums.txt" | grep -F "$pkg" | sha256sum -c -
+          tar xzf "$pkg" trivy
+      - name: Prepare scan inputs
+        run: |
+          tflint --init --config="$PWD/.tflint.hcl"
+      - name: Run scanners inside xterm
+        run: |
+          mkdir "$RUNNER_TEMP/results"
+          xvfb-run -a -s "-screen 0 2048x1440x24" bash evidence/terminal/scan.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scanner-results
+          path: ${{ runner.temp }}/results/
+          retention-days: 7
+          if-no-files-found: error
